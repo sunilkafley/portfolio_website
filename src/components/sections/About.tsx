@@ -45,11 +45,12 @@ const About = () => {
       />
 
       <Container>
+        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-x-14 lg:gap-y-12">
 
         {/* Section Intro */}
         <motion.div
           {...fadeUp}
-          className="max-w-2xl mb-14 lg:mb-16"
+          className="min-w-0 max-w-2xl lg:col-start-1 lg:row-start-1"
         >
 
           {/* Badge */}
@@ -117,23 +118,10 @@ const About = () => {
 
         </motion.div>
 
-        {/* Content */}
-        <div
-          className="
-            grid
-            lg:grid-cols-2
-
-            gap-10
-            lg:gap-14
-
-            items-start
-          "
-        >
-
           {/* Left */}
           <motion.div
             {...fadeUp}
-            className="space-y-6"
+            className="min-w-0 space-y-6 lg:col-start-1 lg:row-start-2"
           >
 
             <div
@@ -185,7 +173,7 @@ const About = () => {
           {/* Right */}
           <motion.div
             {...fadeUp}
-            className="min-w-0"
+            className="min-w-0 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:mt-16"
           >
             <ProfileCodePanel />
           </motion.div>

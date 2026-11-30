@@ -2,10 +2,10 @@ import { motion } from "framer-motion"
 import {
   Search,
   MessageSquare,
-  CheckCircle2,
 } from "lucide-react"
 
 import Container from "../layout/Container"
+import ProfileCodePanel from "../ui/ProfileCodePanel"
 
 import { fadeUp } from "../../utils/motion"
 
@@ -185,76 +185,9 @@ const About = () => {
           {/* Right */}
           <motion.div
             {...fadeUp}
-            className="relative"
+            className="min-w-0"
           >
-
-            <div className="card p-4 lg:p-5">
-
-              <img
-                src="/projects/project1-about.webp"
-                srcSet="/projects/project1-about-480.webp 480w, /projects/project1-about-800.webp 800w, /projects/project1-about.webp 1200w"
-                sizes="(min-width: 1280px) 584px, (min-width: 1024px) calc(50vw - 48px), calc(100vw - 32px)"
-                alt="Project Preview"
-                width={1200}
-                height={1083}
-                loading="lazy"
-                decoding="async"
-                className="
-                  rounded-2xl
-                  w-full
-                  object-cover
-                "
-              />
-
-            </div>
-
-            {/* Floating Card */}
-            <div
-              className="
-                absolute
-                -bottom-5
-                left-6
-
-                card
-
-                px-5
-                py-4
-
-                flex
-                items-center
-                gap-4
-              "
-            >
-
-              <div
-                className="
-                  w-10
-                  h-10
-
-                  rounded-full
-
-                  bg-primary/20
-
-                  flex
-                  items-center
-                  justify-center
-                "
-              >
-                <CheckCircle2 className="w-5 h-5 text-primary" />
-              </div>
-
-              <div>
-                <p className="font-semibold">
-                  Real-World Projects
-                </p>
-
-                <p className="text-sm text-muted">
-                  Focused on practical experience
-                </p>
-              </div>
-
-            </div>
-
+            <ProfileCodePanel />
           </motion.div>
 
         </div>

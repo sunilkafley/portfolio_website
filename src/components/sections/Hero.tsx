@@ -24,7 +24,7 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative flex items-start overflow-hidden pt-24 pb-8 sm:pb-10 lg:pt-22 lg:pb-4 max-md:pt-[4.75rem] max-md:pb-4"
+      className="relative flex items-start overflow-hidden pt-24 pb-8 sm:pb-10 lg:pt-22 lg:pb-4 max-md:pt-19 max-md:pb-4"
     >
       <div className="hero-grid absolute inset-0 -z-10" />
 
@@ -42,7 +42,7 @@ const Hero = () => {
             animate="show"
             className="
               order-2 mx-auto max-w-xl text-center
-              lg:order-none lg:col-start-1 lg:row-start-1
+              lg:order-0 lg:col-start-1 lg:row-start-1
               lg:mx-0 lg:text-left
             "
           >
@@ -129,7 +129,7 @@ const Hero = () => {
             animate="show"
             className="
               order-1 flex flex-col items-center justify-center
-              lg:order-none lg:col-start-2 lg:row-start-1 lg:mx-auto lg:w-full lg:max-w-[520px]
+              lg:order-0 lg:col-start-2 lg:row-start-1 lg:mx-auto lg:w-full lg:max-w-130
             "
           >
             <div className="portrait-stage relative grid w-full place-items-center max-sm:translate-x-4">
@@ -154,12 +154,12 @@ const Hero = () => {
                   colorClass="text-[#61DAFB]"
                 />
                 <FloatingIcon
-                  icon={<SiTypescript className="rounded-[2px] bg-white" />}
+                  icon={<SiTypescript className="rounded-xs bg-white" />}
                   delay={1}
                   colorClass="text-[#3178C6]"
                 />
                 <FloatingIcon
-                  icon={<SiJavascript className="rounded-[2px] bg-[#111827]" />}
+                  icon={<SiJavascript className="rounded-xs bg-[#111827]" />}
                   delay={2}
                   colorClass="text-[#F7DF1E]"
                 />

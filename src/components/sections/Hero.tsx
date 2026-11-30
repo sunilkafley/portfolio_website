@@ -48,7 +48,7 @@ const Hero = () => {
           >
             <motion.p
               variants={itemFadeUp}
-              className="mb-2 text-sm font-semibold uppercase tracking-[0.16em] text-primary sm:mb-4 sm:text-base lg:mb-2 max-md:mb-0 max-md:leading-tight"
+              className="mb-2 text-xl font-semibold tracking-wide text-primary sm:mb-4 sm:text-2xl lg:mb-2 max-md:mb-1 max-md:leading-tight"
             >
               Kia Ora, I&apos;m
             </motion.p>
@@ -79,7 +79,7 @@ const Hero = () => {
 
             <motion.div
               variants={itemFadeUp}
-              className="mb-3 inline-flex items-center gap-2 text-sm text-muted sm:mb-5 sm:text-base lg:mb-2 max-md:mb-2 max-md:text-sm"
+              className="mb-6 inline-flex items-center gap-2 text-sm text-muted sm:mb-7 sm:text-base max-md:mb-5 max-md:text-sm"
             >
               <HiMapPin aria-hidden="true" className="h-5 w-5 shrink-0 text-(--hero-location-pin)" />
               <span>Christchurch, New Zealand</span>
@@ -102,7 +102,7 @@ const Hero = () => {
                 className="button-outline hero-contact-button flex items-center justify-center gap-2 px-4 py-3 whitespace-nowrap transition-all hover:-translate-y-1"
               >
                 <HiEnvelope aria-hidden="true" size={18} />
-                Contact Me
+                Get In Touch
               </a>
             </motion.div>
 

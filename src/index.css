@@ -153,6 +153,14 @@ p {
   line-height: 1.8;
 }
 
+@layer base {
+  a[href],
+  button:not(:disabled):not([aria-disabled="true"]),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
 #home .hero-description {
   line-height: 1.85;
   text-wrap: pretty;

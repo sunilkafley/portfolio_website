@@ -12,14 +12,13 @@ const files = [
   education: {
     institution: "Ara Institute of Canterbury",
     degree: "Bachelor of ICT (Software Engineering)",
-    status: "Final 2 Semesters Remaining",
-    modules: ["BCIS207", "BCIS208"]
+    status: "Graduating 2027"
   },
   availability: {
     seeking: ["Full-Stack Internships", "Graduate Roles"],
     openToRemoteNZ: true
   },
-  creator: "youtube.com/@sunilkafley"
+  portfolio: "sunilkafley.com"
 } as const;`,
   },
   {
@@ -43,38 +42,39 @@ const files = [
   },
   {
     name: "education.md",
-    detail: "Markdown · Ara Institute",
+    detail: "Markdown · Education",
     content: `# Ara Institute of Canterbury
 **Program:** Bachelor of ICT (Software Engineering)
 **Location:** Christchurch, New Zealand
-**Timeline:** Final 2 Semesters Remaining
+**Timeline:** Graduating 2027
 
-## Featured Coursework
-- **BCIS207:** Systems Analysis, Software Architecture & Agile Delivery
-- **BCIS208:** Full-Stack Web Engineering, REST APIs & Relational DBs
+## Aspire2 International
+**Study:** Level 5 & Level 6
 
-## Focus
-Building resilient full-stack systems & clear technical storytelling.`,
+## Learning Focus
+- Full-stack web development & REST APIs
+- Software architecture & relational databases
+- Agile delivery & clear technical communication`,
   },
   {
     name: "status.sh",
     detail: "Bash · Executable",
     content: `#!/usr/bin/env bash
 echo "▶ Running diagnostics for Sunil Kafley (Christchurch, NZ)..."
-echo "✔ Degree Progress : Final 2 semesters (BICT Software Engineering)"
+echo "✔ Degree Progress : Graduating 2027 (BICT Software Engineering)"
 echo "✔ Core Stack      : React + TS + Django REST + PostgreSQL + Docker"
-echo "✔ Featured Builds : AI Job Tracker SaaS | Hamro NZ | Fruit Finder CHC"
+echo "✔ Featured Builds : Project Blue Spark | Agora Marketplace | Fruit Finder"
 echo "✔ Status          : READY for NZ Internships & Graduate Roles"`,
   },
 ]
 
 const statusOutput = `▶ Sunil Kafley · Christchurch, NZ
 
-✔ Degree progress : Final 2 semesters
+✔ Degree progress : Graduating 2027
 ✔ Core stack      : React + TypeScript + Django REST
                     PostgreSQL + Docker
-✔ Featured builds : AI Job Tracker SaaS
-                    Hamro NZ · Fruit Finder CHC
+✔ Featured builds : Project Blue Spark
+                    Agora Marketplace · Fruit Finder
 ✔ Availability    : NZ internships & graduate roles
 ✔ Remote in NZ    : Open
 

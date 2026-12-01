@@ -4,12 +4,13 @@ import { Link, useLocation } from "react-router"
 import {
   Menu,
   X,
-  Download,
+  FileText,
 } from "lucide-react"
 
 import Container from "./Container"
 
 import ThemeToggle from "../ui/ThemeToggle"
+import ResumeViewer from "../ui/ResumeViewer"
 
 import { navLinks } from "../../constants/navLinks"
 
@@ -19,6 +20,7 @@ const Header = () => {
 
   const [isOpen, setIsOpen] =
     useState(false)
+  const [resumeOpen, setResumeOpen] = useState(false)
 
   const [isScrolled, setIsScrolled] =
     useState(false)
@@ -294,11 +296,13 @@ const Header = () => {
           >
             <ThemeToggle />
 
-            <a
-              href="/Sunil_Kafley_CV.pdf"
-              download="Sunil_Kafley_CV.pdf"
+            <button
+              type="button"
+              onClick={() => setResumeOpen(true)}
+              aria-label="View Resume/CV"
+              aria-haspopup="dialog"
               className="
-                button-primary
+                button-primary resume-button
 
                 inline-flex
                 items-center
@@ -326,16 +330,9 @@ const Header = () => {
                 hover:scale-[1.02]
               "
             >
-              <span className="hidden lg:inline">
-                Download CV
-              </span>
-
-              <span className="lg:hidden">
-                CV
-              </span>
-
-              <Download size={16} />
-            </a>
+              <FileText aria-hidden="true" size={16} />
+              <span>View Resume</span>
+            </button>
           </div>
 
           {/* Mobile Actions */}
@@ -490,11 +487,13 @@ const Header = () => {
               })}
 
               {/* Mobile CV Button */}
-              <a
-                href="/Sunil_Kafley_CV.pdf"
-                download="Sunil_Kafley_CV.pdf"
+              <button
+                type="button"
+                onClick={() => setResumeOpen(true)}
+                aria-label="View Resume/CV"
+                aria-haspopup="dialog"
                 className="
-                  button-primary
+                  button-primary resume-button
 
                   inline-flex
                   items-center
@@ -517,15 +516,15 @@ const Header = () => {
                   hover:scale-[1.02]
                 "
               >
-                Download CV
-
-                <Download size={16} />
-              </a>
+                <FileText aria-hidden="true" size={16} />
+                View Resume
+              </button>
 
             </nav>
           </div>
         )}
       </Container>
+      {resumeOpen && <ResumeViewer onClose={() => setResumeOpen(false)} />}
     </header>
   )
 }

@@ -27,7 +27,7 @@ const SocialLinks = () => {
               transition-all duration-300
             "
           >
-            <Icon size={20} />
+            <Icon aria-hidden="true" size={20} className={social.colorClass} />
           </a>
         )
       })}

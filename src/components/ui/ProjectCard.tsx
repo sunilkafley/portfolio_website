@@ -23,8 +23,8 @@ const statusStyles: Record<
   { badge: string; dot: string; hollow?: boolean }
 > = {
   Live: {
-    badge: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300",
-    dot: "bg-emerald-400",
+    badge: "border-emerald-300 bg-emerald-50 text-emerald-800 shadow-sm",
+    dot: "bg-emerald-600",
   },
   Completed: {
     badge: "border-primary/30 bg-primary/10 text-primary",
@@ -50,17 +50,15 @@ const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
   const statusStyle = project.status
     ? statusStyles[project.status]
     : null
-  const visibleTechnologies = compact
-    ? project.technologies.slice(0, 4)
-    : project.technologies
+  const projectUrl = project.liveUrl ?? project.githubUrl
 
   return (
     <motion.article
       variants={fadeUp}
-      whileHover={{ y: -8, scale: 1.015 }}
-      transition={{ type: "spring", stiffness: 250, damping: 18 }}
       className="
         card
+        project-card
+        relative
         overflow-hidden
         group
         h-full
@@ -88,9 +86,6 @@ const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
               h-full
               w-full
               object-cover
-              group-hover:scale-105
-              transition-transform
-              duration-700
             "
           />
         ) : (
@@ -128,7 +123,7 @@ const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
           <div
             className={`
               absolute
-              ${compact ? "top-2.5 left-2.5" : "top-3 left-3"}
+              ${compact ? "top-3 right-3" : "top-4 right-4"}
               inline-flex
               items-center
               gap-2
@@ -188,7 +183,16 @@ const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
               : "mb-3 text-xl font-bold sm:text-2xl"
           }
         >
-          {project.title}
+          {projectUrl ? (
+            <a
+              href={projectUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="cursor-pointer after:absolute after:inset-0 after:rounded-[inherit] after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-[-3px] focus-visible:after:outline-primary"
+            >
+              {project.title}
+            </a>
+          ) : project.title}
         </h3>
 
         <p
@@ -202,13 +206,13 @@ const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
 
         {project.technologies.length > 0 ? (
           <div className={compact ? "mb-4 flex flex-wrap gap-1.5" : "mb-6 flex flex-wrap gap-2"}>
-            {visibleTechnologies.map((technology) => (
+            {project.technologies.map((technology) => (
               <span
                 key={technology}
                 className={`
-                  rounded-full border border-primary/20 bg-primary/10
-                  text-xs font-medium text-primary
-                  ${compact ? "px-2.5 py-1" : "px-3 py-1.5"}
+                  rounded-md border border-(--project-tag-border) bg-(--project-tag-bg)
+                  font-mono text-[11px] font-medium tracking-wide text-(--project-tag-text)
+                  ${compact ? "px-2 py-1" : "px-2.5 py-1"}
                 `}
               >
                 {technology}
@@ -221,7 +225,7 @@ const ProjectCard = ({ project, compact = false }: ProjectCardProps) => {
           </p>
         )}
 
-        <div className="mt-auto flex flex-wrap items-center gap-3">
+        <div className="relative z-10 mt-auto flex flex-wrap items-center gap-3">
           {project.githubUrl && (
             <a
               href={project.githubUrl}

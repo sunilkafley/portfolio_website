@@ -80,6 +80,26 @@ const statusOutput = `▶ Sunil Kafley · Christchurch, NZ
 
 Ready to build something meaningful.`
 
+const highlightCode = (source: string) => {
+  const tokens = source.split(/("(?:\\.|[^"\\])*"|\*\*[^*]+\*\*|\b(?:export|const|as|true|false|null|echo)\b|\b[A-Za-z_$][\w$]*(?=\s*:)|\b\d+\b)/g)
+
+  return tokens.map((token, index) => {
+    let colorClass = ""
+    if (token.startsWith('"')) {
+      colorClass = tokens[index + 1]?.trimStart().startsWith(":")
+        ? "text-(--editor-property)"
+        : "text-(--editor-string)"
+    } else if (/^(export|const|as|true|false|null|echo)$/.test(token)) {
+      colorClass = "text-(--editor-keyword)"
+    } else if (token.startsWith("**") || /^[A-Za-z_$][\w$]*$/.test(token)) {
+      colorClass = "text-(--editor-property)"
+    } else if (/^\d+$/.test(token)) {
+      colorClass = "text-(--editor-keyword)"
+    }
+    return colorClass ? <span key={index} className={colorClass}>{token}</span> : token
+  })
+}
+
 const ProfileCodePanel = () => {
   const id = useId()
   const [active, setActive] = useState(0)
@@ -107,8 +127,8 @@ const ProfileCodePanel = () => {
   }
 
   return (
-    <div className="min-w-0 overflow-hidden rounded-[20px] border border-[#293143] bg-[#090c14] font-mono text-[#d2d7e0] shadow-[0_24px_60px_-24px_rgba(0,0,0,0.55)]">
-      <div className="flex min-h-12 items-center justify-between gap-3 border-b border-[#252c3c] px-4 sm:px-5">
+    <div className="min-w-0 overflow-hidden rounded-[20px] border border-(--editor-border) bg-(--editor-bg) font-mono text-(--editor-text) shadow-(--editor-shadow)">
+      <div className="flex min-h-12 items-center justify-between gap-3 border-b border-(--editor-border) bg-(--editor-toolbar) px-4 sm:px-5">
         <div aria-hidden="true" className="flex gap-1.5">
           <span className="size-3 rounded-full bg-[#c44a60]" />
           <span className="size-3 rounded-full bg-[#ca942b]" />
@@ -118,14 +138,14 @@ const ProfileCodePanel = () => {
           type="button"
           onClick={copyContent}
           aria-label={`Copy ${active === 3 && hasRun ? "status output" : file.name}`}
-          className="inline-flex min-h-11 items-center gap-2 rounded px-2 text-xs text-[#a8b3c7] transition-colors hover:text-[#71dfaf] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#71dfaf]"
+          className="inline-flex min-h-11 items-center gap-2 rounded px-2 text-xs text-(--editor-muted) transition-colors hover:text-(--editor-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editor-accent)"
         >
           {copyState === "copied" ? <Check aria-hidden="true" size={15} /> : <Copy aria-hidden="true" size={15} />}
           <span aria-live="polite">{copyState === "copied" ? "Copied!" : copyState === "error" ? "Copy failed — try again" : "Copy"}</span>
         </button>
       </div>
 
-      <div role="tablist" aria-label="About Sunil files" className="flex overflow-x-auto border-b border-[#252c3c] bg-[#111526] px-2 pt-2">
+      <div role="tablist" aria-label="About Sunil files" className="flex overflow-x-auto border-b border-(--editor-border) bg-(--editor-tabs) px-2 pt-2">
         {files.map((entry, index) => (
           <button
             key={entry.name}
@@ -147,7 +167,7 @@ const ProfileCodePanel = () => {
               selectTab(next)
               document.getElementById(`${id}-tab-${next}`)?.focus()
             }}
-            className={`relative -mb-px min-h-11 shrink-0 rounded-t-lg border px-2.5 text-[11px] font-semibold transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#71dfaf] sm:px-3 sm:text-xs ${active === index ? "border-[#30384a] border-b-[#090c14] bg-[#090c14] text-[#71dfaf]" : "border-transparent text-[#9aa6bd] hover:bg-white/5 hover:text-[#d2d7e0]"}`}
+            className={`relative -mb-px min-h-11 shrink-0 rounded-t-lg border px-2.5 text-[11px] font-semibold transition-colors focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-(--editor-accent) sm:px-3 sm:text-xs ${active === index ? "border-(--editor-border) border-b-(--editor-active-bg) bg-(--editor-active-bg) text-(--editor-accent)" : "border-transparent text-(--editor-muted) hover:bg-(--editor-hover) hover:text-(--editor-text)"}`}
           >
             {entry.name}
           </button>
@@ -160,13 +180,13 @@ const ProfileCodePanel = () => {
           id={`${id}-panel`}
           aria-labelledby={`${id}-tab-${active}`}
           tabIndex={0}
-          className="min-h-[370px] py-5 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#71dfaf] sm:min-h-[390px]"
+          className="min-h-[370px] py-5 focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-(--editor-accent) sm:min-h-[390px] lg:min-h-0 lg:py-4"
         >
-          <pre className={`whitespace-pre-wrap wrap-anywhere text-[11px] leading-[1.75] sm:text-xs ${active === 3 && hasRun ? "text-[#71dfaf]" : "text-[#d2d7e0]"}`}><code>{content}</code></pre>
+          <pre className={`whitespace-pre-wrap wrap-anywhere text-[11px] leading-[1.75] sm:text-[13px] lg:leading-[1.6] ${active === 3 && hasRun ? "text-(--editor-accent)" : "text-(--editor-text)"}`}><code>{active === 3 && hasRun ? content : highlightCode(content)}</code></pre>
           <span role="status" className="sr-only">{active === 3 && hasRun ? "Profile summary displayed." : ""}</span>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#252c3c] py-4 text-[10px] text-[#71dfaf] sm:text-[11px]">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-(--editor-border) py-4 text-[10px] text-(--editor-accent) sm:text-[11px]">
           <span>{file.name} · {active === 3 && hasRun ? "Profile summary" : file.detail}</span>
           <button
             type="button"
@@ -174,7 +194,7 @@ const ProfileCodePanel = () => {
               selectTab(3)
               setHasRun(true)
             }}
-            className="inline-flex min-h-10 items-center gap-2 rounded border border-[#315544] bg-[#71dfaf]/10 px-3 transition-colors hover:bg-[#71dfaf]/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#71dfaf]"
+            className="inline-flex min-h-10 items-center gap-2 rounded border border-(--editor-accent)/30 bg-(--editor-accent)/10 px-3 transition-colors hover:bg-(--editor-accent)/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--editor-accent)"
           >
             <Terminal aria-hidden="true" size={14} />
             Run status.sh

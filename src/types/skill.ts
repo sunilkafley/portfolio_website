@@ -3,6 +3,8 @@ import type { IconType } from "react-icons"
 export interface Skill {
   name: string
   icon: IconType
+  iconColor: string
+  href: string
 }
 
 export interface SkillCategory {

@@ -7,15 +7,37 @@ export const projects: Project[] = [
   {
     id: "prostate-cancer-foundation-nz-redesign",
     slug: "prostate-cancer-foundation-nz-redesign",
-    title: "Prostate Cancer Foundation New Zealand Website Redesign",
+    title: "Project Blue Spark",
     shortDescription:
       "A website redesign for Prostate Cancer Foundation New Zealand.",
-    technologies: ["React", "TypeScript"],
-    image: "/projects/prostate-foundation.jpg",
+    technologies: ["React", "TypeScript", "Scrum", "Kanban", "Design Thinking", "Agile"],
+    image: "/projects/project_blue_spark.webp",
     liveUrl: "https://sunilkafley.github.io/project-blue-spark/",
     featured: true,
     status: "Live",
     category: "Web",
+  },
+  {
+    id: "agora-marketplace",
+    slug: "agora-marketplace",
+    title: "Agora Marketplace",
+    shortDescription:
+      "A New Zealand marketplace with product discovery, seller tools and business workspaces. Explore the interactive portfolio demo.",
+    technologies: [
+      "PHP",
+      "JavaScript",
+      "HTML/CSS",
+      "SOLID",
+      "DRY",
+      "Separation of Concerns",
+      "Dependency Injection",
+      "Repository Pattern",
+    ],
+    image: "/projects/agora_marketplace.webp",
+    liveUrl: "https://sunilkafley.github.io/BCDE224/",
+    featured: true,
+    status: "Live",
+    category: "Full Stack",
   },
   {
     id: "fruit-finder-christchurch",
@@ -41,7 +63,7 @@ export const projects: Project[] = [
     title: "Budget Tracker Pro",
     shortDescription: detailsPendingDescription,
     technologies: [],
-    featured: true,
+    featured: false,
     detailsPending: true,
     // TODO: Add verified status, category, technologies, screenshot and links.
   },
@@ -86,16 +108,6 @@ export const projects: Project[] = [
     featured: false,
     status: "Completed",
     category: "Full Stack",
-  },
-  {
-    id: "agora-marketplace",
-    slug: "agora-marketplace",
-    title: "Agora Marketplace",
-    shortDescription: detailsPendingDescription,
-    technologies: [],
-    featured: false,
-    detailsPending: true,
-    // TODO: Add verified project metadata and assets.
   },
   {
     id: "photography-website",

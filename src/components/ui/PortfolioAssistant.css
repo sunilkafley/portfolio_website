@@ -1,11 +1,18 @@
-.portfolio-assistant { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 60; font-size: 14px; }
-.assistant-launcher { display: grid; place-items: center; margin-left: auto; width: 56px; height: 56px; border-radius: 50%; color: white; background: #304e9b; border: 1px solid #637cbb; box-shadow: 0 8px 28px #0004; cursor: pointer; }
+.portfolio-assistant { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 60; font-size: 14px; display: flex; flex-direction: column; align-items: flex-end; }
+.assistant-launcher { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-left: auto; width: 56px; height: 56px; border-radius: 999px; color: white; background: #304e9b; border: 1px solid #637cbb; box-shadow: 0 8px 28px #0004; cursor: pointer; transition: background 180ms ease-out, translate 180ms ease-out, box-shadow 180ms ease-out; }
+@media (hover: hover) and (pointer: fine) {
+  .assistant-launcher:hover { background: #3b5db1; translate: 0 -2px; box-shadow: 0 10px 30px #0004; }
+}
 @media (prefers-reduced-motion: no-preference) {
-  .assistant-launcher[aria-expanded="false"] { animation: assistant-pulse 3s ease-in-out infinite; }
+  .assistant-launcher[data-attention="true"]::before { content: ""; position: absolute; inset: -2px; border: 2px solid #38bdf8; border-radius: inherit; pointer-events: none; opacity: 0; animation: assistant-pulse 2.4s ease-out 3; }
   @keyframes assistant-pulse {
-    0%, 100% { box-shadow: 0 8px 28px #0004, 0 0 0 0 #637cbb55; }
-    50% { box-shadow: 0 8px 28px #0004, 0 0 0 7px #637cbb00; }
+    0% { inset: -2px; opacity: .85; }
+    75%, 100% { inset: -16px; opacity: 0; }
   }
+}
+@media (prefers-reduced-motion: reduce) {
+  .assistant-launcher { transition: none; box-shadow: 0 0 0 3px #38bdf866, 0 8px 28px #0004; }
+  .assistant-launcher:hover { translate: none; }
 }
 .assistant-panel { width: min(390px, calc(100vw - 32px)); height: min(580px, calc(100dvh - max(16px, env(safe-area-inset-bottom)) - 84px)); display: flex; flex-direction: column; margin-bottom: 12px; border: 1px solid var(--color-border); border-radius: 20px; background: var(--color-background); color: var(--color-text); box-shadow: 0 16px 60px #0005; overflow: hidden; }
 .assistant-header { display: flex; align-items: center; gap: 12px; padding: 16px; background: color-mix(in srgb, var(--color-primary) 13%, var(--color-background)); border-bottom: 1px solid var(--color-border); }
@@ -13,8 +20,13 @@
 .assistant-header p { font-size: 12px; color: var(--color-text-muted); }
 .assistant-avatar { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 13px; background: #006bb3; color: white; }
 .assistant-icon { display: grid; place-items: center; min-width: 44px; height: 44px; border-radius: 12px; cursor: pointer; }
-.assistant-header .assistant-icon { margin-left: auto; }
+.assistant-header .assistant-icon { margin-left: auto; width: 44px; flex-shrink: 0; border-radius: 50%; color: #FFFFFF; background: #304e9b; border: 1px solid #637cbb; box-shadow: 0 4px 12px #0002; transition: background 180ms ease-out, box-shadow 180ms ease-out; }
 .assistant-icon:hover { background: color-mix(in srgb, var(--color-primary) 15%, transparent); }
+.assistant-header .assistant-icon:hover { background: #3b5db1; box-shadow: 0 6px 16px #0003; }
+@media (min-width: 768px) {
+  .assistant-header .assistant-icon { width: 52px; height: 52px; }
+  .assistant-header .assistant-icon svg { width: 24px; height: 24px; }
+}
 .assistant-icon:disabled { opacity: .45; cursor: default; }
 .assistant-conversation { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px; }
 .assistant-message { padding: 12px 14px; border-radius: 4px 16px 16px; margin-bottom: 12px; background: color-mix(in srgb, var(--color-surface) 100%, var(--color-background)); border: 1px solid var(--color-border); overflow-wrap: anywhere; }

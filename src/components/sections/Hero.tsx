@@ -4,7 +4,7 @@ import { Link } from "react-router"
 import { FaReact } from "react-icons/fa"
 import { SiJavascript, SiTypescript } from "react-icons/si"
 import {
-  HiArrowRight,
+  HiArrowDownRight,
   HiEnvelope,
   HiMapPin,
 } from "react-icons/hi2"
@@ -79,7 +79,7 @@ const Hero = () => {
 
             <motion.div
               variants={itemFadeUp}
-              className="mb-6 inline-flex items-center gap-2 text-sm text-muted sm:mb-7 sm:text-base max-md:mb-5 max-md:text-sm"
+              className="mb-4 inline-flex items-center gap-2 text-sm text-muted sm:mb-5 sm:text-base max-md:mb-3 max-md:text-sm"
             >
               <HiMapPin aria-hidden="true" className="h-5 w-5 shrink-0 text-(--hero-location-pin)" />
               <span>Christchurch, New Zealand</span>
@@ -87,28 +87,27 @@ const Hero = () => {
 
             <motion.div
               variants={itemFadeUp}
-              className="hero-actions mb-6 flex flex-row flex-wrap items-center justify-center gap-3 lg:mb-4 lg:justify-start max-md:mb-3 max-md:gap-2"
+              className="hero-actions mb-6 flex flex-row flex-wrap items-center justify-center gap-3 lg:mb-3 lg:justify-start max-md:mb-3 max-md:gap-2"
             >
               <Link
-                to="/projects"
-                className="button-primary flex w-auto items-center justify-center gap-2 px-4 py-3 whitespace-nowrap transition-all hover:-translate-y-1"
-              >
-                View My Work
-                <HiArrowRight aria-hidden="true" size={20} />
-              </Link>
-
-              <a
-                href="#contact"
+                to="/#contact"
                 className="button-outline hero-contact-button flex items-center justify-center gap-2 px-4 py-3 whitespace-nowrap transition-all hover:-translate-y-1"
               >
                 <HiEnvelope aria-hidden="true" size={18} />
                 Get In Touch
-              </a>
+              </Link>
+              <Link
+                to="/projects"
+                className="button-primary flex w-auto items-center justify-center gap-2 px-4 py-3 whitespace-nowrap transition-all hover:-translate-y-1"
+              >
+                Explore My Projects
+                <HiArrowDownRight aria-hidden="true" size={20} />
+              </Link>
             </motion.div>
 
             <motion.div
               variants={itemFadeUp}
-              className="flex flex-col items-center gap-3 lg:items-start lg:gap-2 max-md:gap-2"
+              className="pt-4 flex flex-col items-center gap-3 lg:pt-0 lg:items-start lg:gap-2 max-md:gap-2"
             >
               <span className="text-xs font-semibold uppercase tracking-[0.16em] text-muted">
                 Let&apos;s Connect

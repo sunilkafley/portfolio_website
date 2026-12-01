@@ -9,15 +9,10 @@ import "@fontsource-variable/inter/wght.css"
 import "@fontsource-variable/sora/wght.css"
 import "./index.css"
 
-import Lenis from "lenis"
-
-const lenis = new Lenis({
-  duration: 1.2,
-  smoothWheel: true,
-})
+import { pageScroller } from "./utils/pageScroll"
 
 function raf(time: number) {
-  lenis.raf(time)
+  pageScroller.raf(time)
 
   requestAnimationFrame(raf)
 }

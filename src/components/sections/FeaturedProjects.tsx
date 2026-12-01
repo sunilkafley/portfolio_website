@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react"
 import { Link } from "react-router"
 
 import Container from "../layout/Container"
+import SectionLabel from "../ui/SectionLabel"
 import ProjectCard from "../ui/ProjectCard"
 
 import { featuredProjects } from "../../data/projects"
@@ -53,53 +54,29 @@ const FeaturedProjects = () => {
         {/* Section Intro */}
         <motion.div
           {...fadeUp}
-          className="mb-8 max-w-3xl lg:col-start-1 lg:row-start-1 lg:mb-4"
+          className="mb-4 max-w-3xl lg:col-start-1 lg:row-start-1"
         >
 
-          {/* Badge */}
-          <div
-            className="
-              inline-flex
-              items-center
-              gap-2
-
-              px-4
-              py-2
-
-              rounded-full
-
-              border border-primary/20
-              bg-primary/10
-
-              text-sm
-
-              mb-4
-              lg:mb-2
-              lg:py-1.5
-            "
-          >
-            🚀 Featured Work
-          </div>
+          <SectionLabel compact>Featured Engineering Work</SectionLabel>
 
           {/* Heading */}
           <h2
             className="
               font-bold
-              leading-[0.95]
+              leading-tight
 
               text-4xl
               sm:text-5xl
               lg:text-4xl
 
-              mb-4
-              lg:mb-2
+              mb-2
 
-              max-w-xl
+              max-w-3xl
             "
           >
-            Selected{" "}
+            Full-Stack{" "}
             <span className="heading-gradient">
-              Projects.
+              Projects &amp; Systems
             </span>
           </h2>
 
@@ -117,10 +94,8 @@ const FeaturedProjects = () => {
               max-w-3xl
             "
           >
-            Here are some of my recent projects
-            showcasing frontend development,
-            backend systems and interactive user
-            experiences.
+            Production-minded applications built around real needs—from community
+            platforms and marketplaces to location-based tools.
           </p>
 
         </motion.div>

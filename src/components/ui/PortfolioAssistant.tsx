@@ -13,6 +13,7 @@ export default function PortfolioAssistant({ open, onOpen, onClose }: { open: bo
   const [messages, setMessages] = useState<Message[]>([welcome])
   const { stream, start, finish } = useResponseStream()
   const [announcement, setAnnouncement] = useState('')
+  const [attentionDismissed, setAttentionDismissed] = useState(false)
   const nextId = useRef(1)
   const nearBottom = useRef(true)
   const closeButton = useRef<HTMLButtonElement>(null)
@@ -78,6 +79,21 @@ export default function PortfolioAssistant({ open, onOpen, onClose }: { open: bo
       </div>
     </div>}
     <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">{announcement}</div>
-    <button className="assistant-launcher" aria-label="Ask Sunil" aria-expanded={open} aria-controls={open ? 'portfolio-assistant-panel' : undefined} aria-haspopup="dialog" onClick={event => open ? close() : onOpen(event.currentTarget)}><MessageSquareMore size={28} strokeWidth={2.5} aria-hidden="true" /></button>
+    <button
+      className="assistant-launcher"
+      aria-label={open ? 'Close portfolio assistant' : 'Ask about Sunil'}
+      aria-expanded={open}
+      aria-controls={open ? 'portfolio-assistant-panel' : undefined}
+      aria-haspopup="dialog"
+      data-attention={!attentionDismissed && !open}
+      onAnimationEnd={() => setAttentionDismissed(true)}
+      onClick={event => {
+        setAttentionDismissed(true)
+        if (open) close()
+        else onOpen(event.currentTarget)
+      }}
+    >
+      <MessageSquareMore size={28} strokeWidth={2.5} aria-hidden="true" />
+    </button>
   </aside>
 }

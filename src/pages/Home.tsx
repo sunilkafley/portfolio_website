@@ -31,9 +31,9 @@ const Home = () => {
         <SectionDivider />
         <About />
         <SectionDivider />
-        <Journey />
-        <SectionDivider />
         <Skills />
+        <SectionDivider />
+        <Journey />
         <SectionDivider />
         <Contact />
       </main>
